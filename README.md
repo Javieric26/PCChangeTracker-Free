@@ -1,238 +1,212 @@
 # PCChangeTracker Free
 
-PCChangeTracker Free es una aplicación de escritorio para Windows pensada para ayudar a investigar qué cambió antes de que empezara un problema en el PC.
+PCChangeTracker Free is a Windows desktop app built to help investigate **what changed in the system before a problem started**.
 
-Cuando algo empieza a ir mal, muchas veces lo más difícil no es el fallo en sí, sino averiguar qué cambió justo antes. PCChangeTracker reduce esa investigación a ciegas detectando cambios relevantes del sistema, analizándolos según el contexto y señalando qué merece atención primero.
+It does not try to repair Windows automatically and does not pretend to guarantee exact causality.
 
-## Capturas
+Its purpose is simpler and more useful:
 
-### Vista general
-![Vista general](assets/screenshot_01_overview.png)
+- detect recent system changes
+- analyze them according to the selected problem context
+- prioritize them
+- group them into meaningful recent-change stories
+- highlight top suspects
+- guide where to start looking first
 
-### Qué cambió justo antes
-![Qué cambió justo antes](assets/screenshot_02_recent_story.png)
+---
 
-### Resultados y detalle
-![Resultados y detalle](assets/screenshot_03_results_detail.png)
+## What problem it solves
 
-## Qué hace
+When something starts failing in Windows, many users do not know what changed before the issue appeared.
 
-PCChangeTracker Free permite:
+PCChangeTracker Free helps reduce blind troubleshooting by showing recent changes in areas such as:
 
-- detectar cambios relevantes del sistema
-- analizarlos según el tipo de problema investigado
-- priorizar eventos por importancia y contexto
-- agrupar actividad reciente en historias
-- mostrar sospechosos principales
-- orientar sobre qué mirar primero
-- resumir actividad por fuente
-- exportar un informe simple en TXT
+- startup
+- network
+- Windows Update
+- installed software
+- drivers
+- services
 
-## Para quién está pensado
+Instead of treating all changes as equally important, it tries to surface what looks more relevant in the selected context.
 
-Está pensado para usuarios de Windows que suelen solucionar problemas por su cuenta, especialmente:
+---
 
-- usuarios avanzados
-- gamers de PC
-- perfiles técnicos prácticos
-- personas que notan rápido cuando “algo ya no va como antes”
+## What PCChangeTracker is
 
-## Casos de uso
+PCChangeTracker Free is:
 
-La aplicación está enfocada en situaciones como:
+- a Windows desktop troubleshooting aid
+- a recent-change investigation tool
+- a practical way to narrow down what changed before a problem
 
-- algo empezó a fallar y no sabes qué cambió
-- internet o la red empezaron a ir raro
-- después de instalar o actualizar algo, el sistema ya no se comporta igual
-- el arranque empeoró o el PC empezó a comportarse de forma extraña
-- necesitas un mejor punto de partida para investigar un problema reciente
+---
 
-## Qué detecta
+## What PCChangeTracker is not
 
-Actualmente puede detectar cambios en estas fuentes:
+PCChangeTracker Free is **not**:
 
-- **Startup**
-  - nuevas entradas de inicio
+- an antivirus
+- an EDR
+- an automatic repair tool
+- a cloud platform
+- a multi-user system
+- a remote support tool
+- a perfect causality engine
 
-- **Network**
-  - cambios en DNS
-  - nuevos adaptadores
-  - adaptadores que ya no aparecen
+It does **not** claim:
 
-- **Windows Update**
-  - nuevas actualizaciones detectadas
+- “this is the exact cause”
+- “this will fix the problem automatically”
 
-- **Software**
-  - software nuevo instalado
-  - software que ya no aparece instalado
+Its value is helping answer a more realistic question:
 
-- **Driver**
-  - nuevos controladores detectados
-  - controladores que ya no aparecen
+**What changed in Windows before the problem started, and what deserves review first?**
 
-- **Service**
-  - nuevos servicios
-  - servicios que ya no aparecen
-  - cambios en modo de inicio
-  - cambios en cuenta de inicio
-  - cambios en ruta binaria
-  - cambios en tipo de servicio
+---
 
-## Qué no hace
+## What the Free version includes
 
-PCChangeTracker Free **no** intenta:
+PCChangeTracker Free currently includes:
 
-- reparar automáticamente problemas
-- revertir cambios del sistema
-- actuar como antivirus o EDR
-- monitorizar todo Windows continuamente en tiempo real
-- garantizar causalidad exacta
-- sustituir herramientas de soporte avanzadas o de administración empresarial
+- detection of recent system changes
+- local persistence with SQLite
+- contextual analysis based on problem type
+- suspicion scoring
+- priority labels
+- top suspects
+- what to check first / next
+- grouped recent change stories
+- source summary
+- event or group detail
+- simple TXT export
 
-Su objetivo no es arreglar por ti el sistema, sino ayudarte a investigar **qué cambió antes del problema** y darte un mejor punto de partida.
+---
 
-## Cómo funciona
+## Detected change sources
 
-La app sigue un flujo sencillo:
+PCChangeTracker Free currently tracks changes in:
 
-1. actualiza cambios del sistema
-2. analiza los eventos detectados dentro de una ventana temporal
-3. organiza los cambios por prioridad
-4. agrupa actividad reciente en historias
-5. muestra sospechosos principales
-6. orienta sobre qué mirar primero
-7. permite exportar un informe simple
+- Startup
+- Network
+- Windows Update
+- Software
+- Driver
+- Service
 
-## Tipos de análisis disponibles
+---
 
-Puedes analizar los cambios según distintos contextos:
+## Supported problem types
 
-- **Vista general**
-- **Red / Internet**
-- **Tras instalación o actualización**
-- **Arranque / comportamiento raro**
+- General view
+- Network / Internet
+- After install or update
+- Startup / strange behavior
 
-## Qué muestra el análisis
+These contexts help the app change priorities and guidance depending on the kind of issue being investigated.
 
-El análisis actual incluye:
+---
 
-- resumen general
-- sospechosos principales
-- qué mirar primero
-- qué mirar después
-- resumen por fuente
-- historias de cambios recientes
-- lista de resultados agrupados
-- detalle completo del evento o grupo
-- exportación de informe en TXT
+## Supported languages
 
-## Exportación
+PCChangeTracker Free v1.2 supports:
 
-La versión Free incluye exportación simple de informe en formato TXT.
+- Spanish
+- English
 
-El informe puede incluir:
+This applies to:
 
-- contexto del análisis
-- resumen general
-- sospechosos principales
-- qué mirar primero / después
-- historias recientes
-- eventos prioritarios
+- interface texts
+- generated reasons
+- investigation guidance
+- recent-change stories
+- TXT export
 
-## Requisitos
+---
 
-- Windows
-- Python 3.11 para ejecución en desarrollo
-- ejecutable disponible en la sección de Releases
+## Typical use cases
 
-## Ejecutar en desarrollo
+PCChangeTracker Free is useful when:
 
-Desde la raíz del proyecto:
+- something started failing and you do not know what changed
+- network or internet behavior became unstable
+- system behavior changed after installing software or updates
+- startup became worse
+- Windows started behaving strangely without an obvious reason
 
-```bash
-python -m app.main
+---
 
-Si usas el lanzador de Windows:
+## Screenshots
 
-py -m app.main
-Empaquetado Windows
+### Spanish
 
-El ejecutable se genera con PyInstaller:
+**Overview**  
+![PCChangeTracker Free v1.2 Spanish Overview](assets/screenshots/pcchangetracker_free_v1.2_01_overview_es.png)
 
-python -m PyInstaller --noconfirm --windowed --name PCChangeTracker app/main.py
-Arquitectura
+**Story + Detail**  
+![PCChangeTracker Free v1.2 Spanish Story Detail](assets/screenshots/pcchangetracker_free_v1.2_02_story_detail_es.png)
 
-El proyecto está organizado por capas para mantener separadas las responsabilidades principales:
+### English
 
-collectors
-normalizers
-storage
-analysis
-services
-ui
+**Overview**  
+![PCChangeTracker Free v1.2 English Overview](assets/screenshots/pcchangetracker_free_v1.2_03_overview_en.png)
 
-Estructura principal:
+**Story + Detail**  
+![PCChangeTracker Free v1.2 English Story Detail](assets/screenshots/pcchangetracker_free_v1.2_04_story_detail_en.png)
 
-app/
-  analysis/
-  collectors/
-  domain/
-  normalizers/
-  services/
-  storage/
-  ui/
-  utils/
-data/
-tests/
-assets/
-Tests
+---
 
-El proyecto incluye tests automáticos con pytest para cubrir partes importantes del comportamiento, incluyendo:
+## Current release
 
-scoring
-reason builder
-normalizers principales
-story builder
-repositorio y limpieza
-Estado actual
+Current public release:
 
-PCChangeTracker Free v1.1 se considera una versión funcional y usable para validar utilidad real.
+**PCChangeTracker Free v1.2**
 
-Incluye:
+You can download the latest Windows build from the **Releases** section of this repository.
 
-detección de cambios en múltiples fuentes
-persistencia local
-análisis contextual
-historias de actividad reciente
-sospechosos principales
-orientación de investigación
-exportación simple
-ejecutable para Windows
-Limitaciones actuales
+---
 
-Algunas limitaciones actuales:
+## Version highlights — v1.2
 
-no todos los cambios del sistema implican una causa real del problema
-algunas fuentes, especialmente service, pueden seguir generando más ruido del ideal en determinados entornos
-el valor de la app está en orientar la investigación, no en probar causalidad exacta
-está pensada para Windows y para uso local
-Feedback
+Main improvements in v1.2:
 
-Esta versión Free está pensada para validar utilidad real.
+- added Spanish / English support
+- improved consistency of visible texts
+- guidance, reasons, stories, and export now follow the active language
+- internal cleanup of user-facing text generation
+- packaging improvements for release quality
 
-Si la pruebas y detectas:
+---
 
-casos en los que ayuda de verdad
-situaciones en las que mete demasiado ruido
-partes confusas
-mejoras que te gustaría ver
+## Important notes
 
-ese feedback es especialmente útil para decidir la evolución futura del producto.
+PCChangeTracker Free is designed to help with investigation, not to replace full diagnosis.
 
-Mensaje clave
+Please keep these limits in mind:
 
-PCChangeTracker Free no intenta decirte con certeza absoluta cuál es la causa del problema.
+- a detected change is **not automatically** the root cause
+- some noisy sources, especially services, may require interpretation
+- results are meant to guide investigation, not fake certainty
 
-Intenta ayudarte a responder mejor esta pregunta:
+This is a practical troubleshooting aid, not a system that pretends to know everything.
 
-¿Qué cambió justo antes de que mi PC empezara a ir mal, y por dónde merece la pena empezar a mirar?
+---
+
+## Why this project exists
+
+Windows problems often begin after something changed, but that change is not always obvious.
+
+PCChangeTracker Free exists to make that investigation less blind by showing recent system changes in a way that is:
+
+- structured
+- prioritized
+- contextual
+- easier to review
+
+---
+
+## Final note
+
+PCChangeTracker Free is built around one practical question:
+
+**What changed in Windows before the problem started?**
